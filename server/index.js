@@ -1,9 +1,11 @@
+require("dotenv").config();
 const express = require("express");
 const app = express();
-const stripe = require("stripe")('sk_test_51IfrSnFRZt7FtZ9TlFgFuHQ7paiQ3nHOakoDVGguBokhid4UOPAJhWRNxhFcUWbc7vVWYucdvRc6tqScKPcXsAKy00A0lbef98');
+const stripe = require("stripe")(process.env.STRIPE_KEY);
 const nodemailer = require("nodemailer");
+const path = require("path");
 
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "../public")));
 app.use(express.json());
 
 const calculateOrderAmount = (items) => {
@@ -33,8 +35,8 @@ app.post("/mail-to-shop", async (req, res) => {
             host: "smtp.mailtrap.io",
             port: 2525,
             auth: {
-              user: "fd052cb1d12057",
-              pass: "c8a4c4b2246297"
+              user: process.env.MAILTRAP_USER,
+              pass: process.env.MAILTRAP_PASS
             }
         });
 
@@ -76,8 +78,8 @@ app.post("/mail-contact", async (req, res) => {
             host: "smtp.mailtrap.io",
             port: 2525,
             auth: {
-              user: "fd052cb1d12057",
-              pass: "c8a4c4b2246297"
+              user: process.env.MAILTRAP_USER,
+              pass: process.env.MAILTRAP_PASS
             }
         });
 
@@ -107,8 +109,5 @@ app.post("/mail-contact", async (req, res) => {
     });
 
 });
-
-
-
 
 app.listen(4242, () => console.log("Node server listening on port 4242!"));
